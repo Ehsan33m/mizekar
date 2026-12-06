@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>میز کار درمان</title>
+<meta name="theme-color" content="#081114">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#081114;--panel:#102026;--tile:#18303a;--line:#23424d;--tx:#eaf6f6;--mut:#86a4aa;--ac:#2dd4bf;--red:#ff6b6b;--M:#fbbf24;--E:#fb923c;--N:#818cf8;--R:#34d399;--C:#f472b6;--D:#38bdf8;--Q:#818cf8;--H:#fb7185;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;min-height:100vh;background:radial-gradient(900px 500px at 90% -10%,#0f4a4f 0,transparent 60%),radial-gradient(700px 500px at 0% 110%,#1b2a5a 0,transparent 60%),var(--bg) fixed}
+.wrap{max-width:1320px;margin:0 auto;padding:16px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 24px;margin-bottom:16px;border-radius:26px;background:linear-gradient(120deg,#0f3b40,#102026 60%);border:1px solid var(--line)}
+.hero h1{margin:0;font-size:24px;font-weight:800}
+.hero p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 16px;border-radius:99px;background:#0a171b;border:1px solid var(--line);font-weight:600;font-size:14px}
+.badge i{width:10px;height:10px;border-radius:50%;background:var(--mut)}
+.time{font-size:64px;font-weight:800;line-height:1;color:var(--ac);text-shadow:0 0 30px #2dd4bf55}
+.hr{text-align:left}
+.main{display:grid;grid-template-columns:1fr 1.15fr 340px;gap:16px}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.panel{background:linear-gradient(180deg,#132a31,var(--panel));border:1px solid var(--line);border-radius:22px;padding:18px}
+h2{font-size:15px;margin:0 0 12px;font-weight:600}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.bar h2{margin:0}
+input,textarea,select{background:#0b1a1e;border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:14px;min-width:0}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.pri{background:var(--ac);border:0;color:#04201c;border-radius:12px;padding:10px 16px;cursor:pointer;font-family:inherit;font-weight:800}
+.ghost{background:var(--tile);border:0;color:var(--mut);padding:7px 14px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:13px}
+.ghost.on{color:#04201c;background:var(--ac)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row input{flex:1 1 120px}
+.empty{color:var(--mut);font-size:13px;line-height:1.9}
+/* calendar */
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calhead b{font-size:17px}.calhead small{display:block;color:var(--mut);font-size:12px;text-align:center}
+.nav{background:var(--tile);border:0;color:var(--tx);width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:16px}
+.g7{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.wd{color:var(--mut);font-size:12px;padding:3px 0}
+.d{aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;background:#0b1a1e;border:1px solid transparent;cursor:pointer;color:var(--tx);font-family:inherit;padding:0;line-height:1.2}
+.d small{font-size:10px;font-weight:800;height:12px}
+.d.fri{color:#ff9a9a}
+.d.today{border-color:var(--ac);box-shadow:0 0 0 2px #2dd4bf44}
+.d.sM{background:#3b2f0a}.d.sM small{color:var(--M)}
+.d.sE{background:#3d2310}.d.sE small{color:var(--E)}
+.d.sN{background:#22254f}.d.sN small{color:var(--N)}
+.d.sR{background:#0e3a2c}.d.sR small{color:var(--R)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:10px}
+.legend b{font-weight:600}
+.sum{margin-top:8px;font-size:13px;color:var(--tx);display:flex;gap:8px;flex-wrap:wrap}
+.sum span{background:#0b1a1e;border-radius:99px;padding:4px 10px}
+/* tasks */
+.task{display:flex;align-items:center;gap:10px;background:var(--tile);border-radius:14px;padding:11px 12px;margin-bottom:8px;border-inline-start:4px solid transparent}
+.task.urg{border-inline-start-color:var(--red)}
+.task .c{width:22px;height:22px;border-radius:7px;border:2px solid var(--mut);background:transparent;cursor:pointer;color:#04201c;font-size:13px;padding:0;flex:none}
+.task.done .c{background:var(--ac);border-color:var(--ac)}
+.task span{flex:1;overflow-wrap:anywhere;font-size:14px}
+.task.done span{text-decoration:line-through;color:var(--mut)}
+.task .del{background:none;border:0;color:var(--mut);cursor:pointer;font-size:18px}
+.task .del:hover{color:var(--red)}
+.chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+/* timers */
+.tm{display:flex;align-items:center;gap:10px;background:var(--tile);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.tm span{flex:1;font-size:14px;overflow-wrap:anywhere}
+.tm b{font-size:20px;font-variant-numeric:tabular-nums;color:var(--ac)}
+.tm.over{background:#4a1d22;animation:bl 1s infinite}.tm.over b{color:var(--red)}
+@keyframes bl{50%{opacity:.55}}
+.tm button{background:none;border:0;color:var(--mut);cursor:pointer;font-size:18px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+/* tools */
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tab{flex:1;background:var(--tile);border:0;color:var(--mut);padding:9px 6px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600}
+.tab.on{background:var(--ac);color:#04201c}
+.pane{display:none}.pane.on{display:block}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
+.f label.w{grid-column:1/-1}
+.res{margin-top:12px;background:#0b1a1e;border:1px dashed var(--ac);border-radius:14px;padding:12px;font-size:15px;line-height:2;min-height:48px}
+.res b{color:var(--ac);font-size:18px}
+.note-s{font-size:11.5px;color:var(--mut);margin-top:10px;line-height:1.8}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td{padding:8px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:left;color:var(--ac);font-weight:600;direction:ltr}
+/* links */
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.tile{position:relative;background:var(--tile);border-radius:18px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--tx);text-decoration:none;padding:6px;border:1px solid transparent;transition:border-color .15s}
+.tile:hover{border-color:var(--ac)}
+.av{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff}
+.nm{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .x{position:absolute;top:5px;inset-inline-start:5px;width:22px;height:22px;border-radius:50%;border:0;background:var(--red);color:#fff;cursor:pointer;display:none;line-height:1}
+.edit .tile .x{display:block}
+.add{background:transparent;border:2px dashed var(--line);color:var(--mut);cursor:pointer;font-size:28px;font-family:inherit}
+.add:hover{color:var(--tx);border-color:var(--ac)}
+.form{display:none;gap:8px;flex-wrap:wrap;margin-bottom:12px}.form.open{display:flex}.form input{flex:1 1 120px}
+textarea{width:100%;min-height:170px;resize:vertical;line-height:1.9}
+.saved{color:var(--mut);font-size:12px;height:16px;margin-top:6px}
+.d.has{background:color-mix(in srgb,var(--sc) 20%,#0b1a1e)}
+.d.has small{color:var(--sc)}
+.handle{position:fixed;left:0;top:38%;z-index:30;writing-mode:vertical-rl;background:var(--ac);color:#04201c;border:0;border-radius:0 14px 14px 0;padding:16px 9px;font-family:inherit;font-weight:800;cursor:pointer;font-size:13px;box-shadow:0 6px 24px #0008}
+.ov{position:fixed;inset:0;background:#000a;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(330px,88vw);z-index:50;background:#0d1b20;border-right:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top,0px)) 16px 18px;transform:translateX(-105%);visibility:hidden;transition:transform .25s,visibility 0s .25s;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.drawer.on{transform:none;visibility:visible;transition:transform .25s}
+.dh{display:flex;justify-content:space-between;align-items:center}.dh h2{margin:0;font-size:17px}
+.role{display:flex;gap:12px;align-items:center;text-align:right;background:var(--tile);border:2px solid transparent;color:var(--tx);border-radius:16px;padding:14px;cursor:pointer;font-family:inherit}
+.role.on{border-color:var(--ac)}
+.role b{display:block;font-size:15px;margin-bottom:2px}.role small{color:var(--mut);font-size:12px;line-height:1.7}
+.ri{font-size:28px}
+.fm{font-size:12px;color:var(--mut);margin-top:6px}
+.wn{margin-top:8px;color:#ffb4b4;background:#4a1d22;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.7}
+.bk{display:flex;flex-direction:column;gap:8px;background:#0b1a1e;border:1px solid var(--line);border-radius:16px;padding:12px}
+.bk textarea{min-height:90px;font-size:11px}.bk .row{margin-top:0}
+@media print{
+ .handle,.ov,.drawer,.hero{display:none!important}
+ .col:not(.c3){display:none!important}
+ body{background:#fff!important;color:#000}
+ .main{display:block}.wrap{padding:0}
+ #calp{border:0;background:#fff;color:#000;padding:0}
+ #calp .nav,#calp .ghost{display:none}
+ #calp .calhead small,#calp .wd,#calp .legend{color:#333!important}
+ #calp .d{background:#fff!important;border:1px solid #999;color:#000;aspect-ratio:auto;min-height:48px}
+ #calp .d.has{background:#ddd!important}
+ #calp .d small{color:#000!important;font-weight:800}
+ #calp .legend span,#calp .sum span{color:#000!important;background:#eee!important}
+}
+@media(max-width:1100px){.main{grid-template-columns:1fr 1fr}.col.c3{grid-column:1/-1}}
+@media(max-width:700px){.main{grid-template-columns:1fr}.time{font-size:48px}.hero{padding:16px}.hr{text-align:right}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button class="handle" id="menu" aria-expanded="false">میز کار</button>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="انتخاب میز کار">
+  <div class="dh"><h2>میز کار شما</h2><button class="ghost" id="dc" aria-label="بستن">×</button></div>
+  <button class="role" data-r="n"><span class="ri">🩺</span><span><b>پرستار</b><small>شیفت صبح، عصر، شب و استراحت. سرم، دوز دارو، SBAR</small></span></button>
+  <button class="role" data-r="d"><span class="ri">⚕️</span><span><b>پزشک</b><small>شیفت صبح، عصر، شب و آنکال. دوز دارو، کلیرانس کراتینین، SOAP</small></span></button>
+  <div class="note-s">هر میز کار لینک‌ها، کارها، شیفت‌ها و یادداشت جداگانه دارد و اطلاعات فقط در همین مرورگر ذخیره می‌شود. اطلاعات هویتی بیماران را ننویسید.</div>
+  <div class="bk"><b>پشتیبان‌گیری</b>
+    <div class="note-s" style="margin:0">پشتیبان بسازید، متن آن را جای امنی نگه دارید و در مرورگر یا دستگاه جدید بازیابی کنید. بازیابی، اطلاعات فعلی را جایگزین می‌کند.</div>
+    <textarea id="bk" dir="ltr" placeholder="متن پشتیبان اینجا نمایش داده می‌شود. برای بازیابی، متن قبلی را اینجا بچسبانید."></textarea>
+    <div class="row"><button class="ghost" id="bkmk">ساخت پشتیبان</button><button class="ghost" id="bkcp">کپی</button><button class="ghost" id="bkrs">بازیابی</button></div>
+    <div class="saved" id="bks"></div></div>
+  <button class="ghost" id="wipe">پاک‌کردن اطلاعات این میز</button>
+</aside>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1 id="greet">سلام</h1>
+      <p id="jdate"></p>
+      <div class="badge"><i id="bdot"></i><span id="btxt">شیفت امروز ثبت نشده</span></div>
+    </div>
+    <div class="hr"><div class="time" id="time">۰۰:۰۰</div><p id="gdate"></p></div>
+  </header>
+
+  <div class="main">
+    <!-- column 1: work -->
+    <div class="col">
+      <section class="panel">
+        <h2 id="tT">کارهای شیفت</h2>
+        <div id="tasks"></div>
+        <div class="row">
+          <input id="tin" placeholder="مثلاً: پانسمان تخت ۱۲" maxlength="120">
+          <label class="chk"><input type="checkbox" id="turg"> فوری</label>
+          <button class="pri" id="tadd">افزودن</button>
+        </div>
+      </section>
+      <section class="panel">
+        <h2 id="tmT">تایمر دارو و پایش</h2>
+        <div id="timers"></div>
+        <div class="row">
+          <input id="tmn" placeholder="عنوان (مثلاً: چک قند تخت ۴)" maxlength="40">
+          <input id="tmm" type="number" min="1" max="720" placeholder="دقیقه" style="max-width:90px;flex:0 0 90px">
+          <button class="pri" id="tmadd">شروع</button>
+        </div>
+        <div class="quick" id="quick">
+          <button class="ghost" data-m="15">۱۵ دقیقه</button><button class="ghost" data-m="30">۳۰ دقیقه</button>
+          <button class="ghost" data-m="60">۱ ساعت</button><button class="ghost" data-m="120">۲ ساعت</button>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="bar"><h2 id="nT">تحویل شیفت (SBAR)</h2>
+          <div style="display:flex;gap:6px"><button class="ghost" id="tpl">قالب</button><button class="ghost" id="cp">کپی</button></div></div>
+        <textarea id="note" placeholder="وضعیت بیماران، موارد پیگیری و توضیحات تحویل شیفت…"></textarea>
+        <div class="saved" id="saved"></div>
+      </section>
+    </div>
+
+    <!-- column 2: tools -->
+    <div class="col">
+      <section class="panel">
+        <h2>ابزارهای سریع</h2>
+        <div class="tabs" id="tabs">
+          <button class="tab on" data-p="p1">قطره سرم</button>
+          <button class="tab" data-p="p2">دوز دارو</button>
+          <button class="tab" data-p="p3">GCS</button>
+          <button class="tab" data-p="p4">علائم حیاتی</button>
+          <button class="tab" data-p="p5">کلیرانس کراتینین</button>
+        </div>
+        <div class="pane on" id="p1">
+          <div class="f">
+            <label>حجم سرم (میلی‌لیتر)<input id="dv" type="number" inputmode="decimal" placeholder="1000"></label>
+            <label>مدت (ساعت)<input id="dh" type="number" inputmode="decimal" placeholder="8"></label>
+            <label class="w">ست سرم (قطره در میلی‌لیتر)
+              <select id="df"><option value="20">ست معمولی: ۲۰ قطره</option><option value="15">۱۵ قطره</option><option value="60">میکروست: ۶۰ قطره</option></select></label>
+          </div>
+          <div class="res" id="r1">حجم و مدت را وارد کنید.</div>
+        </div>
+        <div class="pane" id="p2">
+          <div class="f">
+            <label>وزن بیمار (کیلوگرم)<input id="wk" type="number" inputmode="decimal"></label>
+            <label>دوز بر کیلو (mg/kg)<input id="mk" type="number" inputmode="decimal"></label>
+            <label>دوز دستور شده (mg)<input id="dm" type="number" inputmode="decimal"></label>
+            <label>موجود در ویال (mg)<input id="am" type="number" inputmode="decimal"></label>
+            <label class="w">حجم ویال (میلی‌لیتر)<input id="av" type="number" inputmode="decimal"></label>
+          </div>
+          <div class="res" id="r2">اگر دوز بر کیلو دارید وزن را بنویسید، وگرنه دوز دستور شده را وارد کنید.</div>
+        </div>
+        <div class="pane" id="p3">
+          <div class="f">
+            <label>باز کردن چشم<select id="ge"><option value="4">۴ خودبه‌خود</option><option value="3">۳ با صدا</option><option value="2">۲ با درد</option><option value="1">۱ هیچ</option></select></label>
+            <label>پاسخ کلامی<select id="gv"><option value="5">۵ orient</option><option value="4">۴ گیج</option><option value="3">۳ کلمات نامربوط</option><option value="2">۲ صداهای نامفهوم</option><option value="1">۱ هیچ</option></select></label>
+            <label class="w">پاسخ حرکتی<select id="gm"><option value="6">۶ اطاعت از دستور</option><option value="5">۵ تعیین محل درد</option><option value="4">۴ عقب‌کشیدن</option><option value="3">۳ فلکسیون غیرطبیعی</option><option value="2">۲ اکستانسیون</option><option value="1">۱ هیچ</option></select></label>
+          </div>
+          <div class="res" id="r3"></div>
+        </div>
+        <div class="pane" id="p4">
+          <table>
+            <tr><td>ضربان قلب</td><td>60–100 /min</td></tr>
+            <tr><td>تنفس</td><td>12–20 /min</td></tr>
+            <tr><td>فشار خون</td><td>≈ 120/80 mmHg</td></tr>
+            <tr><td>اشباع اکسیژن</td><td>≥ 95%</td></tr>
+            <tr><td>دمای بدن</td><td>36.1–37.2 °C</td></tr>
+            <tr><td>قند ناشتا</td><td>70–99 mg/dL</td></tr>
+          </table>
+          <div class="note-s">مقادیر مرجع بزرگسال سالم هستند. برای کودکان و بیماران خاص به پروتکل بخش مراجعه کنید.</div>
+        </div>
+        <div class="pane" id="p5">
+          <div class="f">
+            <label>سن (سال)<input id="ca" type="number" inputmode="decimal"></label>
+            <label>وزن (کیلوگرم)<input id="cw" type="number" inputmode="decimal"></label>
+            <label>کراتینین سرم (mg/dL)<input id="cs" type="number" inputmode="decimal"></label>
+            <label>جنسیت<select id="csx"><option value="m">مرد</option><option value="f">زن</option></select></label>
+          </div>
+          <div class="res" id="r5"></div>
+          <div class="note-s">فرمول Cockcroft-Gault برای بزرگسالان با کراتینین پایدار است.</div>
+        </div>
+        <div class="note-s" id="disc">این ابزارها فقط کمک محاسبه‌اند و تأیید رسمی ندارند. قبل از اجرا، عدد را با دستور پزشک، برچسب دارو و پروتکل بیمارستان دوباره چک کنید.</div>
+      </section>
+      <section class="panel">
+        <div class="bar"><h2>لینک‌های سریع</h2><button class="ghost" id="editBtn">ویرایش</button></div>
+        <div class="form" id="lform">
+          <input id="ln" placeholder="نام (مثلاً سیستم HIS)" maxlength="24">
+          <input id="lu" placeholder="آدرس سایت" dir="ltr" style="text-align:left">
+          <button class="pri" id="ladd">ذخیره</button>
+        </div>
+        <div class="links" id="links"></div>
+      </section>
+    </div>
+
+    <!-- column 3: calendar -->
+    <div class="col c3">
+      <section class="panel" id="calp">
+        <div class="calhead">
+          <button class="nav" id="next" aria-label="ماه بعد">‹</button>
+          <div><b id="mtitle"></b><small id="mgreg"></small></div>
+          <button class="nav" id="prev" aria-label="ماه قبل">›</button>
+        </div>
+        <div class="g7" id="cal"></div>
+        <div class="legend" id="legend"></div>
+        <div class="sum" id="sum"></div>
+        <button class="ghost" id="todayBtn" style="margin-top:12px;width:100%">برگشت به امروز</button>
+        <button class="ghost" id="prt" style="margin-top:8px;width:100%">چاپ یا ذخیره برنامه ماه به‌صورت PDF</button>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var FA='۰۱۲۳۴۵۶۷۸۹';
+function fa(n){return String(n).replace(/\d/g,function(d){return FA[d]})}
+function pad(n){return n<10?'0'+n:''+n}
+var MN=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+var WD=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+var GM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function g2j(gy,gm,gd){var m=[0,31,59,90,120,151,181,212,243,273,304,334],jy=gy<=1600?0:979;gy-=gy<=1600?621:1600;var g2=gm>2?gy+1:gy;
+var days=365*gy+~~((g2+3)/4)-~~((g2+99)/100)+~~((g2+399)/400)-80+gd+m[gm-1];jy+=33*~~(days/12053);days%=12053;jy+=4*~~(days/1461);days%=1461;
+if(days>365){jy+=~~((days-1)/365);days=(days-1)%365}
+return [jy,days<186?1+~~(days/31):7+~~((days-186)/30),1+(days<186?days%31:(days-186)%30)]}
+function j2g(jy,jm,jd){var gy=jy<=979?621:1600;jy-=jy<=979?0:979;
+var days=365*jy+~~(jy/33)*8+~~((jy%33+3)/4)+78+jd+(jm<7?(jm-1)*31:(jm-7)*30+186);
+gy+=400*~~(days/146097);days%=146097;if(days>36524){gy+=100*~~(--days/36524);days%=36524;if(days>=365)days++}
+gy+=4*~~(days/1461);days%=1461;if(days>365){gy+=~~((days-1)/365);days=(days-1)%365}
+var gd=days+1,s=[0,31,(gy%4==0&&gy%100!=0)||gy%400==0?29:28,31,30,31,30,31,31,30,31,30,31],gm;
+for(gm=0;gm<13;gm++){if(gd<=s[gm])break;gd-=s[gm]}return [gy,gm,gd]}
+function mlen(y,m){if(m<=6)return 31;if(m<=11)return 30;var g=j2g(y,12,30),j=g2j(g[0],g[1],g[2]);return j[2]===30&&j[1]===12?30:29}
+
+
+var ROLE=(function(){try{var r=localStorage.getItem('role');return r==='d'?'d':'n'}catch(e){return 'n'}})(),P=ROLE==='n'?'':ROLE+'_';
+function load(k,d){try{var v=localStorage.getItem(P+k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function num(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:null}
+function r1(x){return fa(Math.round(x*10)/10)}
+
+/* roles and shifts */
+var CFG={
+n:{name:'پرستار',who:'پرستار عزیز',ic:'🩺',t:'میز کار پرستار',
+ sh:{M:['صبح','ص','--M'],E:['عصر','ع','--E'],N:['شب','ش','--N'],R:['استراحت','ر','--R']},
+ tabs:['p1','p2','p3','p4'],tt:'کارهای شیفت',tp:'مثلاً: پانسمان تخت ۱۲',tmt:'تایمر دارو و پایش',nt:'تحویل شیفت (SBAR)',
+ tpl:'تخت / نام بیمار:\nوضعیت (S): \nزمینه (B): \nارزیابی (A): \nپیشنهاد و پیگیری (R): \n',
+ q:[[15,'۱۵ دقیقه'],[30,'۳۰ دقیقه'],[60,'۱ ساعت'],[120,'۲ ساعت']]},
+d:{name:'پزشک',who:'دکتر عزیز',ic:'⚕️',t:'میز کار پزشک',
+ sh:{M:['صبح','ص','--M'],E:['عصر','ع','--E'],N:['شب','ش','--N'],C:['آنکال','آ','--C'],R:['استراحت','ر','--R']},
+ tabs:['p2','p3','p5','p4'],tt:'ویزیت و پیگیری بیماران',tp:'مثلاً: ویزیت تخت ۳ و پیگیری CBC',tmt:'تایمر پیگیری',nt:'یادداشت ویزیت (SOAP)',
+ tpl:'بیمار / تخت:\nS (شکایت و شرح حال): \nO (معاینه و یافته‌ها): \nA (ارزیابی): \nP (برنامه درمان): \n',
+ q:[[15,'۱۵ دقیقه'],[30,'۳۰ دقیقه'],[60,'۱ ساعت'],[240,'۴ ساعت']]}};
+var shifts=load('shifts',{});
+function RC(){return CFG[ROLE]||CFG.n}
+function key(y,m,d){return y+'-'+m+'-'+d}
+var now=new Date(),T=g2j(now.getFullYear(),now.getMonth()+1,now.getDate()),cy=T[0],cm=T[1];
+function hero(){var n=new Date(),h=n.getHours(),j=g2j(n.getFullYear(),n.getMonth()+1,n.getDate()),c=RC();
+$('time').textContent=fa(pad(h)+':'+pad(n.getMinutes()));
+$('greet').textContent=(h<5?'شب بخیر':h<12?'صبح بخیر':h<17?'ظهر بخیر':h<20?'عصر بخیر':'شب بخیر')+'، '+c.who;
+$('jdate').textContent=WD[(n.getDay()+1)%7]+'، '+fa(j[2])+' '+MN[j[1]-1]+' '+fa(j[0]);
+$('gdate').textContent=n.getDate()+' '+GM[n.getMonth()]+' '+n.getFullYear();
+var s=shifts[key(j[0],j[1],j[2])],d=s&&c.sh[s];
+$('btxt').textContent=d?'شیفت امروز: '+d[0]:'شیفت امروز ثبت نشده';
+$('bdot').style.background=d?'var('+d[2]+')':'var(--mut)'}
+hero();setInterval(hero,15000);
+function drawCal(){var c=RC(),codes=Object.keys(c.sh),cnt={},hrs=0,work=0,h='',i,len=mlen(cy,cm),g=j2g(cy,cm,1),first=(new Date(g[0],g[1]-1,g[2]).getDay()+1)%7;
+codes.forEach(function(k){cnt[k]=0});
+['ش','ی','د','س','چ','پ','ج'].forEach(function(w){h+='<div class="wd">'+w+'</div>'});
+for(i=0;i<first;i++)h+='<div></div>';
+for(i=1;i<=len;i++){var k=key(cy,cm,i),s=c.sh[shifts[k]]?shifts[k]:'',cl='d';
+if((first+i-1)%7===6)cl+=' fri';if(cy===T[0]&&cm===T[1]&&i===T[2])cl+=' today';
+if(s){cl+=' has';cnt[s]++;hrs+=c.sh[s][3]||0;if(s!=='R')work++}
+h+='<button class="'+cl+'" data-k="'+k+'"'+(s?' style="--sc:var('+c.sh[s][2]+')"':'')+'>'+fa(i)+'<small>'+(s?c.sh[s][1]:'')+'</small></button>'}
+$('cal').innerHTML=h;$('mtitle').textContent=MN[cm-1]+' '+fa(cy);
+var a=j2g(cy,cm,1),b=j2g(cy,cm,len);$('mgreg').textContent=GM[a[1]-1]+(a[1]!==b[1]?' – '+GM[b[1]-1]:'')+' '+b[0];
+$('sum').innerHTML=codes.map(function(k){return '<span>'+c.sh[k][0]+': '+fa(cnt[k])+'</span>'}).join('')+'<span style="color:var(--ac)">'+(c.hours?'مجموع ساعت کاری: '+fa(hrs):'کل شیفت کاری: '+fa(work))+'</span>';
+$('legend').innerHTML='<b>روی هر روز بزنید تا شیفت عوض شود:</b>'+codes.map(function(k){return '<span style="color:var('+c.sh[k][2]+')">'+c.sh[k][1]+' '+c.sh[k][0]+'</span>'}).join('')}
+$('cal').addEventListener('click',function(e){var b=e.target.closest('.d');if(!b)return;var k=b.dataset.k,ord=[''].concat(Object.keys(RC().sh)),n=(ord.indexOf(shifts[k]||'')+1)%ord.length;
+if(n===0)delete shifts[k];else shifts[k]=ord[n];save('shifts',shifts);drawCal();hero()});
+$('next').onclick=function(){cm++;if(cm>12){cm=1;cy++}drawCal()};
+$('prev').onclick=function(){cm--;if(cm<1){cm=12;cy--}drawCal()};
+$('todayBtn').onclick=function(){cy=T[0];cm=T[1];drawCal()};
+drawCal();
+
+/* tasks */
+var tasks=load('tasks',[]);
+function drawTasks(){var h='';tasks.forEach(function(t,i){h+='<div class="task'+(t.d?' done':'')+(t.u?' urg':'')+'"><button class="c" data-t="'+i+'" aria-label="انجام شد">'+(t.d?'✓':'')+'</button><span>'+esc(t.t)+'</span><button class="del" data-x="'+i+'" aria-label="حذف">×</button></div>'});
+$('tasks').innerHTML=h||'<div class="empty">کاری ثبت نشده. اولین کار شیفت را بنویسید.</div>'}
+$('tasks').addEventListener('click',function(e){var c=e.target.closest('.c'),x=e.target.closest('.del');
+if(c)tasks[+c.dataset.t].d=!tasks[+c.dataset.t].d;else if(x)tasks.splice(+x.dataset.x,1);else return;save('tasks',tasks);drawTasks()});
+function addTask(){var v=$('tin').value.trim();if(!v)return;var t={t:v,d:false,u:$('turg').checked};
+if(t.u)tasks.unshift(t);else{var k=0;while(k<tasks.length&&tasks[k].u)k++;tasks.splice(k,0,t)}
+save('tasks',tasks);$('tin').value='';$('turg').checked=false;drawTasks()}
+$('tadd').onclick=addTask;$('tin').addEventListener('keydown',function(e){if(e.key==='Enter')addTask()});drawTasks();
+
+/* timers */
+var timers=load('timers',[]),beeped={};
+function beep(){try{var C=window.AudioContext||window.webkitAudioContext,a=new C(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.15;o.start();setTimeout(function(){o.stop();a.close()},500)}catch(e){}}
+function drawTimers(){var h='',t=Date.now();
+timers.forEach(function(x,i){var left=Math.round((x.end-t)/1000),over=left<=0,a=Math.abs(left),m=~~(a/60),s=a%60;
+if(over&&!beeped[x.end]){beeped[x.end]=1;beep()}
+h+='<div class="tm'+(over?' over':'')+'"><span>'+esc(x.n)+'</span><b>'+(over?'+':'')+fa(pad(m)+':'+pad(s))+'</b><button data-r="'+i+'" aria-label="حذف">×</button></div>'});
+$('timers').innerHTML=h||'<div class="empty">تایمری فعال نیست. برای دارو، چک مجدد قند یا علائم حیاتی تایمر بگذارید.</div>'}
+function addTimer(m,n){m=Math.round(m);if(!m||m<1)return;timers.push({n:n||('تایمر '+fa(m)+' دقیقه‌ای'),end:Date.now()+m*60000});save('timers',timers);drawTimers()}
+$('tmadd').onclick=function(){var m=parseFloat($('tmm').value);if(m>0){addTimer(m,$('tmn').value.trim());$('tmn').value='';$('tmm').value=''}};
+$('quick').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(b)addTimer(+b.dataset.m,$('tmn').value.trim()||b.dataset.n)});
+$('timers').addEventListener('click',function(e){var b=e.target.closest('[data-r]');if(b){timers.splice(+b.dataset.r,1);save('timers',timers);drawTimers()}});
+drawTimers();setInterval(drawTimers,1000);
+
+/* tools */
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(!b)return;
+document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===b)});
+document.querySelectorAll('.pane').forEach(function(x){x.classList.toggle('on',x.id===b.dataset.p)});
+$('disc').style.display=b.dataset.p==='p4'?'none':'block'});
+function fm(f){return '<div class="fm">'+f+'</div>'}
+function wn(w){return '<div class="wn">⚠ '+w+'</div>'}
+function calc1(){var v=num('dv'),h=num('dh'),f=+$('df').value;
+if(!(v&&h)){$('r1').innerHTML='حجم و مدت را وارد کنید.';return}
+var dm=v*f/(h*60),o='سرعت: <b>'+r1(v/h)+'</b> میلی‌لیتر در ساعت<br>تعداد قطره: <b>'+fa(Math.round(dm))+'</b> قطره در دقیقه<br>حدود <b>'+r1(dm/4)+'</b> قطره در هر ۴ ثانیه'+fm('فرمول: قطره در دقیقه = حجم × ضریب ست ÷ (ساعت × ۶۰)');
+if(v>3000||h>48||dm>250||dm<1)o+=wn('عدد غیرمعمول است. حجم، مدت و نوع ست را دوباره بررسی کنید.');
+$('r1').innerHTML=o}
+['dv','dh','df'].forEach(function(i){$(i).addEventListener('input',calc1)});
+function calc2(){var w=num('wk'),mk=num('mk'),dm=num('dm'),am=num('am'),av=num('av'),dose=w&&mk?w*mk:dm,o='';
+if(w&&mk)o+='دوز کل: <b>'+r1(w*mk)+'</b> mg'+fm('دوز کل = وزن × mg/kg');
+if(dose&&am&&av){var ml=dose/am*av;o+='<br>مقدار برداشت: <b>'+r1(ml)+'</b> میلی‌لیتر'+fm('مقدار برداشت = دوز ÷ mg موجود × حجم ویال');
+if(ml>av)o+=wn('مقدار لازم از حجم یک ویال بیشتر است ('+r1(ml/av)+' ویال). مقادیر را دوباره بررسی کنید.')}
+if(w&&(w<1||w>300))o+=wn('وزن غیرمعمول است.');
+$('r2').innerHTML=o||'اگر دوز بر کیلو دارید وزن را بنویسید، وگرنه دوز دستور شده را وارد کنید.'}
+['wk','mk','dm','am','av'].forEach(function(i){$(i).addEventListener('input',calc2)});
+function calc3(){var s=+$('ge').value+ +$('gv').value+ +$('gm').value,l=s>=13?'خفیف':s>=9?'متوسط':'شدید';
+$('r3').innerHTML='نمره GCS: <b>'+fa(s)+'</b> از ۱۵<br>شدت: '+l}
+['ge','gv','gm'].forEach(function(i){$(i).addEventListener('change',calc3)});calc1();calc3();
+function calc5(){var a=num('ca'),w=num('cw'),s=num('cs'),f=$('csx').value==='f';
+if(!(a&&w&&s)){$('r5').innerHTML='سن، وزن و کراتینین سرم را وارد کنید.';return}
+var o='کلیرانس کراتینین: <b>'+r1(Math.max(0,(140-a)*w/(72*s)*(f?.85:1)))+'</b> mL/min'+fm('فرمول: (۱۴۰ − سن) × وزن ÷ (۷۲ × کراتینین)، برای زنان × ۰٫۸۵');
+if(a>110||w>300||s>15||s<0.2)o+=wn('عدد غیرمعمول است. ورودی‌ها را بررسی کنید.');
+$('r5').innerHTML=o}
+['ca','cw','cs','csx'].forEach(function(i){$(i).addEventListener('input',calc5)});calc5();
+
+/* links */
+var links=load('links',[]),editing=false,COL=['#14b8a6','#8b5cf6','#e5484d','#f59e0b','#3b82f6','#06b6d4','#ec4899','#64748b'];
+function colorOf(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return COL[h%COL.length]}
+function drawLinks(){var el=$('links'),h='';
+links.forEach(function(l,i){h+='<a class="tile" href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer"><button class="x" data-i="'+i+'" aria-label="حذف">×</button><div class="av" style="background:'+colorOf(l.name)+'">'+esc(Array.from(l.name)[0]||'?')+'</div><div class="nm">'+esc(l.name)+'</div></a>'});
+el.innerHTML=h+'<button class="tile add" id="plus" aria-label="افزودن لینک">+</button>';el.classList.toggle('edit',editing);
+$('plus').onclick=function(){$('lform').classList.add('open');$('ln').focus()}}
+$('links').addEventListener('click',function(e){var b=e.target.closest('.x');if(b){e.preventDefault();links.splice(+b.dataset.i,1);save('links',links);drawLinks()}});
+$('editBtn').onclick=function(){editing=!editing;this.classList.toggle('on',editing);this.textContent=editing?'تمام':'ویرایش';drawLinks()};
+function addLink(){var n=$('ln').value.trim(),u=$('lu').value.trim();if(!n||!u)return;if(!/^https?:\/\//i.test(u))u='https://'+u;
+try{var p=new URL(u);if(p.protocol!=='http:'&&p.protocol!=='https:')return}catch(e){return}
+links.push({name:n,url:u});save('links',links);$('ln').value='';$('lu').value='';$('lform').classList.remove('open');drawLinks()}
+$('ladd').onclick=addLink;['ln','lu'].forEach(function(i){$(i).addEventListener('keydown',function(e){if(e.key==='Enter')addLink()})});drawLinks();
+
+/* handover note */
+var to;$('note').value=load('note','');
+function flash(t){$('saved').textContent=t;clearTimeout(flash.t);flash.t=setTimeout(function(){$('saved').textContent=''},1500)}
+$('note').addEventListener('input',function(){clearTimeout(to);var v=this.value;to=setTimeout(function(){save('note',v);flash('ذخیره شد')},400)});
+$('tpl').onclick=function(){var n=$('note');n.value=(n.value?n.value+'\n\n':'')+RC().tpl;save('note',n.value);n.focus()};
+$('cp').onclick=function(){var n=$('note');n.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}flash(ok?'کپی شد':'متن انتخاب شد، کپی کنید')};
+
+
+/* role switching */
+function applyRole(){var c=RC();
+document.title=c.t;$('tT').textContent=c.tt;$('tin').placeholder=c.tp;$('tmT').textContent=c.tmt;$('nT').textContent=c.nt;$('menu').textContent='میز کار: '+c.name;
+$('quick').innerHTML=c.q.map(function(q){return '<button class="ghost" data-m="'+q[0]+'" data-n="'+(q[2]||'')+'">'+q[1]+'</button>'}).join('');
+document.querySelectorAll('.tab').forEach(function(x){x.style.display=c.tabs.indexOf(x.dataset.p)>-1?'':'none'});
+var f=document.querySelector('.tab[data-p="'+c.tabs[0]+'"]');if(f)f.click();
+editing=false;$('editBtn').textContent='ویرایش';$('editBtn').classList.remove('on');
+document.querySelectorAll('.role').forEach(function(b){b.classList.toggle('on',b.dataset.r===ROLE)});
+cy=T[0];cm=T[1];hero();drawCal();drawTasks();drawTimers();drawLinks()}
+function setRole(r){ROLE=r;P=r==='n'?'':r+'_';try{localStorage.setItem('role',r)}catch(e){}
+shifts=load('shifts',{});tasks=load('tasks',[]);timers=load('timers',[]);links=load('links',[]);$('note').value=load('note','');applyRole()}
+function drawer(o){$('drawer').classList.toggle('on',o);$('ov').classList.toggle('on',o);$('menu').setAttribute('aria-expanded',o);if(o){var r=document.querySelector('.role.on');if(r)r.focus()}else $('menu').focus()}
+$('menu').onclick=function(){drawer(true)};$('dc').onclick=function(){drawer(false)};$('ov').onclick=function(){drawer(false)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')drawer(false)});
+document.querySelectorAll('.role').forEach(function(b){b.onclick=function(){setRole(b.dataset.r);drawer(false)}});
+var wp=0;$('wipe').onclick=function(){var b=this;if(!wp){wp=setTimeout(function(){wp=0;b.textContent='پاک‌کردن اطلاعات این میز'},3000);b.textContent='مطمئنید؟ دوباره بزنید'}else{clearTimeout(wp);wp=0;b.textContent='پاک‌کردن اطلاعات این میز';['shifts','tasks','timers','links','note'].forEach(function(k){try{localStorage.removeItem(P+k)}catch(e){}});setRole(ROLE)}};
+var BK=['shifts','tasks','links','note'],PR=['','d_'];
+$('bkmk').onclick=function(){var o={v:1,d:{}};PR.forEach(function(p){BK.forEach(function(k){try{var v=localStorage.getItem(p+k);if(v)o.d[p+k]=v}catch(e){}})});$('bk').value=JSON.stringify(o);$('bks').textContent='پشتیبان ساخته شد. آن را کپی کنید و جای امنی نگه دارید.'};
+$('bkcp').onclick=function(){var b=$('bk');if(!b.value)return;b.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}$('bks').textContent=ok?'کپی شد':'متن انتخاب شد، کپی کنید'};
+$('bkrs').onclick=function(){try{var o=JSON.parse($('bk').value),n=0;if(!o||o.v!==1||typeof o.d!=='object')throw 0;
+Object.keys(o.d).forEach(function(k){var ok=PR.some(function(p){return BK.some(function(b){return k===p+b})});if(ok&&typeof o.d[k]==='string'){JSON.parse(o.d[k]);try{localStorage.setItem(k,o.d[k]);n++}catch(e){}}});
+setRole(ROLE);$('bks').textContent=n?'بازیابی شد ('+fa(n)+' بخش)':'چیزی برای بازیابی نبود'}catch(e){$('bks').textContent='متن پشتیبان معتبر نیست'}};
+$('prt').onclick=function(){window.print()};
+try{if(window.self!==window.top)$('prt').style.display='none'}catch(e){$('prt').style.display='none'}
+try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
+applyRole();
+})();
+</script>
+</body>
+</html>
