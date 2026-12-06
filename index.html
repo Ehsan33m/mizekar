@@ -75,7 +75,13 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{out
 .tab{flex:1;background:var(--tile);border:0;color:var(--mut);padding:9px 6px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600}
 .tab.on{background:var(--ac);color:#04201c}
 .pane{display:none}.pane.on{display:block}
-.f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.f label{min-width:0}.f input,.f select{width:100%;min-width:0}
+input,select,textarea{max-width:100%}
+html{-webkit-text-size-adjust:100%}
+#gdate{direction:ltr;unicode-bidi:isolate}
+@media(max-width:700px){.handle{writing-mode:horizontal-tb;top:auto;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));border-radius:99px;padding:11px 18px;font-size:14px}.wrap{padding-bottom:84px}}
+@media(max-width:420px){.f{grid-template-columns:minmax(0,1fr)}.panel{padding:14px}.wrap{padding:10px}.hero{padding:14px 16px}.tab{font-size:12px;padding:8px 4px}}
 .f label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
 .f label.w{grid-column:1/-1}
 .res{margin-top:12px;background:#0b1a1e;border:1px dashed var(--ac);border-radius:14px;padding:12px;font-size:15px;line-height:2;min-height:48px}
@@ -125,6 +131,10 @@ textarea{width:100%;min-height:170px;resize:vertical;line-height:1.9}
  #calp .d small{color:#000!important;font-weight:800}
  #calp .legend span,#calp .sum span{color:#000!important;background:#eee!important}
 }
+.credit{text-align:center;padding:8px 16px 28px;color:var(--mut);font-size:13px;line-height:1.9}
+.credit .sub{font-size:11.5px;opacity:.85}
+@media(max-width:700px){.credit{padding-bottom:84px}.wrap{padding-bottom:10px}}
+@media print{.credit{display:none}}
 @media(max-width:1100px){.main{grid-template-columns:1fr 1fr}.col.c3{grid-column:1/-1}}
 @media(max-width:700px){.main{grid-template-columns:1fr}.time{font-size:48px}.hero{padding:16px}.hr{text-align:right}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -277,6 +287,11 @@ textarea{width:100%;min-height:170px;resize:vertical;line-height:1.9}
     </div>
   </div>
 </div>
+
+<footer class="credit">
+  <div>تهیه‌شده با ❤️ توسط احسان مباشری</div>
+  <div class="sub">با آرزوی سلامتی برای همه‌ی همکاران درمانی · نسخه‌ی آزمایشی، فاقد تأیید رسمی درمانی</div>
+</footer>
 
 <script>
 (function(){
