@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تقویم شیفت پرستاری</title>
+<meta name="theme-color" content="#0c0f15">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c0f15;--panel:#151a23;--tile:#1e2430;--line:#2a3140;--tx:#eef1f7;--mut:#8f99ad;--ac:#2dd4bf;--M:#fbbf24;--E:#fb923c;--N:#818cf8;--G:#f472b6;--X:#38bdf8;--L:#34d399;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;min-height:100vh;background:radial-gradient(800px 420px at 85% -10%,#0f4a4f 0,transparent 60%),radial-gradient(700px 500px at 0% 110%,#1a2748 0,transparent 60%),var(--bg) fixed}
+.wrap{max-width:1000px;margin:0 auto;padding:12px}
+.hero{padding:18px 20px;border-radius:24px;background:linear-gradient(120deg,#0f3b40,#151a23 65%);border:1px solid var(--line);margin-bottom:14px}
+.hero h1{margin:0;font-size:21px;font-weight:800}
+.hero p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.nx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.nx div{background:#0e121a;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.8;min-width:0}
+.nx b{display:block;color:var(--ac);font-size:12px;font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:linear-gradient(180deg,#1a202b,var(--panel));border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.layout .panel:last-child{margin-bottom:0}
+h2{font-size:15px;margin:0 0 12px;font-weight:600}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calhead b{font-size:18px}.calhead small{display:block;color:var(--mut);font-size:12px;text-align:center}
+.nav{background:var(--tile);border:0;color:var(--tx);width:36px;height:36px;border-radius:11px;cursor:pointer;font-size:18px;font-family:inherit}
+.g7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.wd{color:var(--mut);font-size:12px;padding:3px 0}
+.d{aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;background:#0f131b;border:1px solid transparent;cursor:pointer;color:var(--tx);font-family:inherit;padding:0;line-height:1.2;position:relative;min-width:0}
+.d small{font-size:10px;font-weight:800;height:13px;white-space:nowrap}
+.d.fri{color:#ff9a9a}
+.d.today{border-color:var(--ac);box-shadow:0 0 0 2px #2dd4bf44}
+.d.has{background:color-mix(in srgb,var(--sc) 22%,#0f131b)}
+.d.has small{color:var(--sc)}
+.d.cont{border-bottom:2px dashed #4b556b}.d.cont small{color:var(--mut);font-weight:400;font-size:9px}
+.d.hasn::after{content:"";position:absolute;top:5px;inset-inline-end:5px;width:6px;height:6px;border-radius:50%;background:var(--ac)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:12px}
+.btn{background:var(--tile);border:0;color:var(--tx);padding:9px 14px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:13px}
+.btn.pri{background:var(--ac);color:#04201c;font-weight:800}
+.btn.dng{color:#ffb4b4}
+.stat{display:flex;flex-wrap:wrap;gap:8px}
+.stat span{background:#0f131b;border-radius:99px;padding:5px 12px;font-size:13px}
+.big{display:flex;gap:10px;margin-bottom:12px}
+.big div{flex:1;background:#0f131b;border-radius:16px;padding:12px;text-align:center;min-width:0}
+.big b{display:block;font-size:26px;color:var(--ac);line-height:1.2}
+.big small{color:var(--mut);font-size:12px}
+.ot{margin-top:10px;font-size:13px;line-height:1.8}
+.hr3{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}.hr3.hh{font-size:12px;color:var(--mut);margin-bottom:4px}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.f label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut);min-width:0}
+input,select,textarea{background:#0b0e14;border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:14px;min-width:0;max-width:100%;width:100%}
+textarea{min-height:110px;resize:vertical;line-height:1.8;font-size:12px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.msg{color:var(--mut);font-size:12px;min-height:18px;margin-top:6px}
+.note-s{font-size:11.5px;color:var(--mut);line-height:1.8;margin-top:8px}
+/* sheet */
+.ov{position:fixed;inset:0;background:#000b;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;z-index:50;width:min(560px,100%);max-height:88vh;overflow-y:auto;background:#121720;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,105%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
+.sheet.on{transform:translate(-50%,0);visibility:visible;transition:transform .25s}
+.sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sh-h h3{margin:0;font-size:17px}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.ty{background:var(--tile);border:2px solid transparent;color:var(--tx);border-radius:16px;padding:12px 8px;cursor:pointer;font-family:inherit;text-align:center;min-width:0}
+.ty b{display:block;font-size:14px;color:var(--c)}.ty small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
+.ty.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--tile))}
+.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
+.credit{text-align:center;padding:10px 16px 28px;color:var(--mut);font-size:13px;line-height:1.9}
+.credit .sub{font-size:11.5px;opacity:.85}
+details summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] summary{margin-bottom:12px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.wrap{padding:8px}.panel{padding:12px}.hero{padding:14px 16px}.d{font-size:13px;border-radius:10px}.g7{gap:4px}.big b{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+ .hero .nx,.sheet,.ov,.tools,.credit,.nav,#todayBtn{display:none!important}
+ body{background:#fff!important;color:#000}.wrap{padding:0;max-width:none}.layout{display:block}
+ .hero{background:#fff;border:0;padding:0}.hero p{color:#333}
+ .panel{background:#fff;border:0;padding:0;color:#000}
+ .d{background:#fff!important;border:1px solid #999;color:#000;aspect-ratio:auto;min-height:52px}
+ .d.has{background:#ddd!important}.d small{color:#000!important;font-weight:800}
+ .wd,.legend,.calhead small{color:#333!important}
+ .stat span,.big div{background:#eee!important;color:#000}.big b{color:#000}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>🩺 تقویم شیفت پرستاری</h1>
+    <p>صبح، عصر، شب، لانگ و صبح‌وشب را ثبت کن؛ جمع ساعت کاری ماه خودکار حساب می‌شود.</p>
+    <div class="nx"><div><b>امروز</b><span id="nxT">—</span></div><div><b>شیفت بعدی</b><span id="nxN">—</span></div></div>
+  </header>
+
+  <div class="layout">
+    <section class="panel" id="calp">
+      <div class="calhead">
+        <button class="nav" id="next" aria-label="ماه بعد">‹</button>
+        <div style="text-align:center"><b id="mt"></b><small id="mg"></small></div>
+        <button class="nav" id="prev" aria-label="ماه قبل">›</button>
+      </div>
+      <div class="g7" id="cal"></div>
+      <div class="legend" id="legend"></div>
+      <div class="note-s">روی هر روز بزن تا شیفت را انتخاب کنی. خط‌چین یعنی آن روز هنوز درگیر شیفت قبلی هستی. نقطه‌ی نارنجی یعنی یادداشت دارد.</div>
+      <button class="btn" id="todayBtn" style="margin-top:12px;width:100%">برگشت به امروز</button>
+    </section>
+
+    <div>
+      <section class="panel">
+        <h2 id="sumT">خلاصه ماه</h2>
+        <div class="big"><div><b id="bh">۰</b><small>ساعت کاری ماه</small></div><div><b id="bc">۰</b><small>تعداد شیفت</small></div></div>
+        <div class="stat" id="stat"></div>
+        <div class="ot" id="ot"></div>
+        <div class="note-s">ساعت هر شیفت به ماهی که شروع می‌شود تعلق دارد. ساعت‌ها را می‌توان در تنظیمات عوض کرد.</div>
+      </section>
+
+      <section class="panel tools">
+        <details>
+          <summary>تنظیمات و ابزارها</summary>
+          <div class="note-s" style="margin:0 0 10px">ساعت شروع و مدت هر شیفت را مطابق بیمارستان خودت تنظیم کن. صبح و شب هم از همین ساعت‌ها استفاده می‌کند.</div>
+          <div id="hrs"></div>
+          <div class="f" style="margin-top:6px">
+            <label>موظفی ماهانه (ساعت)<input id="ct" type="number" min="0" max="400" inputmode="numeric" placeholder="اختیاری"></label>
+            <label>&nbsp;<button class="btn" id="hdef" style="height:100%">ساعت‌های پیش‌فرض</button></label>
+          </div>
+          <hr class="sep">
+          <textarea id="tx" dir="rtl" placeholder="اینجا پشتیبان یا متن برنامه‌ی ماه نمایش داده می‌شود. برای بازیابی، متن پشتیبان را اینجا بچسبانید."></textarea>
+          <div class="row">
+            <button class="btn" id="bkmk">ساخت پشتیبان</button>
+            <button class="btn" id="txmk">متن برنامه ماه</button>
+            <button class="btn" id="cp">کپی</button>
+            <button class="btn" id="rs">بازیابی</button>
+          </div>
+          <div class="msg" id="msg"></div>
+          <div class="note-s">اطلاعات فقط در همین مرورگر ذخیره می‌شود. برای نگهداری یا انتقال به گوشی دیگر پشتیبان بگیر. بازیابی اطلاعات فعلی را جایگزین می‌کند.</div>
+          <button class="btn" id="prt" style="margin-top:10px;width:100%">چاپ یا ذخیره برنامه ماه به‌صورت PDF</button>
+        </details>
+      </section>
+    </div>
+  </div>
+</div>
+
+<footer class="credit">
+  <div>تهیه‌شده با ❤️ توسط احسان مباشری</div>
+  <div class="sub">با آرزوی سلامتی برای همه‌ی همکاران درمانی</div>
+</footer>
+
+<div class="ov" id="ov"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht">
+  <div class="sh-h"><h3 id="sht"></h3><button class="btn" id="sc">بستن</button></div>
+  <div class="types" id="types"></div>
+  <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)">یادداشت این روز (پایگاه، همکار، ماموریت…)
+    <input id="sn" maxlength="120" placeholder="اختیاری"></label>
+  <hr class="sep">
+  <div class="row" style="margin-top:0"><button class="btn dng" id="clr">پاک‌کردن این روز</button></div>
+  <div class="note-s">«صبح و شب» یعنی صبح می‌آیی، عصر استراحت می‌کنی و شب برمی‌گردی.</div>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var FA='۰۱۲۳۴۵۶۷۸۹';
+function fa(n){return String(n).replace(/\d/g,function(d){return FA[d]})}
+function pad(n){return n<10?'0'+n:''+n}
+var MN=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+var WD=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+var GM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function g2j(gy,gm,gd){var m=[0,31,59,90,120,151,181,212,243,273,304,334],jy=gy<=1600?0:979;gy-=gy<=1600?621:1600;var g2=gm>2?gy+1:gy;
+var days=365*gy+~~((g2+3)/4)-~~((g2+99)/100)+~~((g2+399)/400)-80+gd+m[gm-1];jy+=33*~~(days/12053);days%=12053;jy+=4*~~(days/1461);days%=1461;
+if(days>365){jy+=~~((days-1)/365);days=(days-1)%365}
+return [jy,days<186?1+~~(days/31):7+~~((days-186)/30),1+(days<186?days%31:(days-186)%30)]}
+function j2g(jy,jm,jd){var gy=jy<=979?621:1600;jy-=jy<=979?0:979;
+var days=365*jy+~~(jy/33)*8+~~((jy%33+3)/4)+78+jd+(jm<7?(jm-1)*31:(jm-7)*30+186);
+gy+=400*~~(days/146097);days%=146097;if(days>36524){gy+=100*~~(--days/36524);days%=36524;if(days>=365)days++}
+gy+=4*~~(days/1461);days%=1461;if(days>365){gy+=~~((days-1)/365);days=(days-1)%365}
+var gd=days+1,s=[0,31,(gy%4==0&&gy%100!=0)||gy%400==0?29:28,31,30,31,30,31,31,30,31,30,31],gm;
+for(gm=0;gm<13;gm++){if(gd<=s[gm])break;gd-=s[gm]}return [gy,gm,gd]}
+function mlen(y,m){if(m<=6)return 31;if(m<=11)return 30;var g=j2g(y,12,30),j=g2j(g[0],g[1],g[2]);return j[2]===30&&j[1]===12?30:29}
+
+
+var TY={M:{n:'صبح',s:'ص',c:'--M'},E:{n:'عصر',s:'ع',c:'--E'},N:{n:'شب',s:'ش',c:'--N'},G:{n:'لانگ',s:'لانگ',c:'--G'},MN:{n:'صبح و شب',s:'ص‌ش',c:'--X'},L:{n:'مرخصی',s:'مر',c:'--L'}};
+var ORDER=['M','E','N','G','MN','L'],BASE=['M','E','N','G'],DEF={M:[7,7],E:[14,7],N:[21,10],G:[7,12]};
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var shifts=load('nrs_shifts',{}),cfg=load('nrs_cfg',{});
+function fixCfg(){var h={};BASE.forEach(function(k){var v=cfg.hrs&&cfg.hrs[k];h[k]=v&&v[0]>=0&&v[0]<=23&&v[1]>0&&v[1]<=24?[+v[0],+v[1]]:DEF[k].slice()});cfg.hrs=h;cfg.target=cfg.target>0?Math.min(+cfg.target,400):0}
+fixCfg();
+function key(y,m,d){return y+'-'+m+'-'+d}
+function prevOf(y,m,d){if(d>1)return key(y,m,d-1);var pm=m-1,py=y;if(pm<1){pm=12;py--}return key(py,pm,mlen(py,pm))}
+function pt(n){return fa(pad(((n%24)+24)%24))+':۰۰'}
+function segs(t){return t==='MN'?['M','N']:BASE.indexOf(t)>-1?[t]:[]}
+function hrsOf(t){return segs(t).reduce(function(a,k){return a+cfg.hrs[k][1]},0)}
+function seg(k){var s=cfg.hrs[k][0],d=cfg.hrs[k][1];return pt(s)+' تا '+pt(s+d)+(s+d>24?' (فردا)':'')}
+function rng(t){return t==='L'?'بدون ساعت کاری':segs(t).map(seg).join(' و ')}
+function crossEnd(t){var s=segs(t);if(!s.length)return -1;var v=cfg.hrs[s[s.length-1]];return v[0]+v[1]>24?(v[0]+v[1])%24:-1}
+function put(k,e){if(!e||(!e.t&&!e.n))delete shifts[k];else shifts[k]=e;save('nrs_shifts',shifts)}
+function gdate(y,m,d){var g=j2g(y,m,d);return new Date(g[0],g[1]-1,g[2])}
+function dtext(y,m,d){return WD[(gdate(y,m,d).getDay()+1)%7]+'، '+fa(d)+' '+MN[m-1]}
+
+var now=new Date(),T=g2j(now.getFullYear(),now.getMonth()+1,now.getDate()),cy=T[0],cm=T[1],sel=0;
+
+function drawCal(){var h='',len=mlen(cy,cm),first=(gdate(cy,cm,1).getDay()+1)%7,cnt={},hrs=0,total=0,i;
+ORDER.forEach(function(k){cnt[k]=0});
+['ش','ی','د','س','چ','پ','ج'].forEach(function(w){h+='<div class="wd">'+w+'</div>'});
+for(i=0;i<first;i++)h+='<div></div>';
+for(i=1;i<=len;i++){var k=key(cy,cm,i),e=shifts[k],t=e&&TY[e.t]?e.t:'',cl='d',lab='',st='';
+if((first+i-1)%7===6)cl+=' fri';if(cy===T[0]&&cm===T[1]&&i===T[2])cl+=' today';
+if(t){cl+=' has';cnt[t]++;hrs+=hrsOf(t);if(t!=='L')total++;st=' style="--sc:var('+TY[t].c+')"';lab=TY[t].s}
+else{var pe=shifts[prevOf(cy,cm,i)];if(pe&&TY[pe.t]&&crossEnd(pe.t)>-1){cl+=' cont';lab='ادامه'}}
+if(e&&e.n)cl+=' hasn';
+h+='<button class="'+cl+'" data-d="'+i+'"'+st+'>'+fa(i)+'<small>'+lab+'</small></button>'}
+$('cal').innerHTML=h;$('mt').textContent=MN[cm-1]+' '+fa(cy);
+var a=j2g(cy,cm,1),b=j2g(cy,cm,len);$('mg').textContent=GM[a[1]-1]+(a[1]!==b[1]?' – '+GM[b[1]-1]:'')+' '+b[0];
+$('sumT').textContent='خلاصه '+MN[cm-1];$('bh').textContent=fa(hrs);$('bc').textContent=fa(total);
+$('stat').innerHTML=ORDER.map(function(k){return '<span style="color:var('+TY[k].c+')">'+TY[k].n+': '+fa(cnt[k])+'</span>'}).join('');
+var o='';if(cfg.target>0){var df=hrs-cfg.target;o=df>0?'اضافه‌کار: <b style="color:var(--ac)">'+fa(df)+'</b> ساعت از موظفی '+fa(cfg.target)+' ساعت':df<0?'کسری: <b>'+fa(-df)+'</b> ساعت تا موظفی '+fa(cfg.target)+' ساعت':'دقیقاً برابر موظفی '+fa(cfg.target)+' ساعت'}
+$('ot').innerHTML=o;
+$('legend').innerHTML=ORDER.map(function(k){return '<span style="color:var('+TY[k].c+')">'+TY[k].s+' = '+TY[k].n+'</span>'}).join('')}
+
+function nextInfo(){var n=new Date(),j=g2j(n.getFullYear(),n.getMonth()+1,n.getDate()),e=shifts[key(j[0],j[1],j[2])],ty=e&&TY[e.t]?e.t:'',pe=shifts[prevOf(j[0],j[1],j[2])],t='',c='';
+if(ty)t=TY[ty].n+(ty==='L'?'':'<br>'+rng(ty));
+if(pe&&TY[pe.t]&&crossEnd(pe.t)>-1)c='ادامه‌ی شیفت شب دیروز تا '+pt(crossEnd(pe.t));
+$('nxT').innerHTML=c?c+(t?'<br>'+t:''):(t||'شیفت ثبت نشده');
+var out='شیفتی در ۱۲۰ روز آینده ثبت نشده';
+for(var i=1;i<=120;i++){var g=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i),jj=g2j(g.getFullYear(),g.getMonth()+1,g.getDate()),x=shifts[key(jj[0],jj[1],jj[2])];
+if(x&&TY[x.t]&&x.t!=='L'){out=(i===1?'فردا':fa(i)+' روز دیگر')+'<br>'+dtext(jj[0],jj[1],jj[2])+'، '+TY[x.t].n;break}}
+$('nxN').innerHTML=out}
+
+/* sheet */
+function drawTypes(){var e=shifts[key(cy,cm,sel)],cur=e&&e.t;
+$('types').innerHTML=ORDER.map(function(k){return '<button class="ty'+(cur===k?' on':'')+'" data-t="'+k+'" style="--c:var('+TY[k].c+')"><b>'+TY[k].n+'</b><small>'+rng(k)+'</small></button>'}).join('')}
+function openSheet(d){sel=d;$('sht').textContent=dtext(cy,cm,d);var e=shifts[key(cy,cm,d)];$('sn').value=e&&e.n||'';drawTypes();
+$('sheet').classList.add('on');$('ov').classList.add('on');var f=document.querySelector('.ty');if(f)f.focus()}
+function closeSheet(){$('sheet').classList.remove('on');$('ov').classList.remove('on')}
+function refresh(){drawCal();nextInfo()}
+$('cal').addEventListener('click',function(e){var b=e.target.closest('.d');if(b)openSheet(+b.dataset.d)});
+$('types').addEventListener('click',function(e){var b=e.target.closest('.ty');if(!b)return;var k=key(cy,cm,sel),o=shifts[k]||{t:'',n:''};o.t=o.t===b.dataset.t?'':b.dataset.t;put(k,o);drawTypes();refresh()});
+$('sn').addEventListener('input',function(){var k=key(cy,cm,sel),o=shifts[k]||{t:'',n:''};o.n=this.value.slice(0,120);put(k,o);refresh()});
+$('clr').onclick=function(){delete shifts[key(cy,cm,sel)];save('nrs_shifts',shifts);$('sn').value='';drawTypes();refresh()};
+$('sc').onclick=closeSheet;$('ov').onclick=closeSheet;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
+
+/* nav + settings */
+$('next').onclick=function(){cm++;if(cm>12){cm=1;cy++}drawCal()};
+$('prev').onclick=function(){cm--;if(cm<1){cm=12;cy--}drawCal()};
+$('todayBtn').onclick=function(){cy=T[0];cm=T[1];drawCal()};
+function drawHrs(){var h='<div class="hr3 hh"><span></span><span>ساعت شروع</span><span>مدت (ساعت)</span></div>';
+BASE.forEach(function(k){h+='<div class="hr3"><b style="color:var('+TY[k].c+')">'+TY[k].n+'</b><input id="hs'+k+'" type="number" min="0" max="23" inputmode="numeric" value="'+cfg.hrs[k][0]+'" aria-label="ساعت شروع '+TY[k].n+'"><input id="hd'+k+'" type="number" min="1" max="24" inputmode="numeric" value="'+cfg.hrs[k][1]+'" aria-label="مدت '+TY[k].n+'"></div>'});
+$('hrs').innerHTML=h}
+$('hrs').addEventListener('input',function(e){var m=/^h([sd])(\w+)$/.exec(e.target.id);if(!m||!cfg.hrs[m[2]])return;var v=parseInt(e.target.value),i=m[1]==='s'?0:1;
+if(i===0?(v>=0&&v<=23):(v>=1&&v<=24)){cfg.hrs[m[2]][i]=v;save('nrs_cfg',cfg);refresh();if($('sheet').classList.contains('on'))drawTypes()}});
+$('hdef').onclick=function(){cfg.hrs={};fixCfg();save('nrs_cfg',cfg);drawHrs();refresh()};
+$('ct').value=cfg.target||'';
+$('ct').addEventListener('input',function(){var v=parseFloat(this.value);cfg.target=v>0?Math.min(v,400):0;save('nrs_cfg',cfg);drawCal()});
+drawHrs();
+
+/* backup, text, print */
+function say(t){$('msg').textContent=t}
+$('bkmk').onclick=function(){$('tx').value=JSON.stringify({v:1,k:'nrs',s:shifts,c:cfg});say('پشتیبان ساخته شد. آن را کپی کن و جای امنی نگه دار.')};
+$('txmk').onclick=function(){var len=mlen(cy,cm),L=['برنامه شیفت '+MN[cm-1]+' '+fa(cy)],hrs=0;
+for(var d=1;d<=len;d++){var e=shifts[key(cy,cm,d)];if(!e||(!e.t&&!e.n))continue;var l=dtext(cy,cm,d);if(e.t&&TY[e.t]){l+=': '+TY[e.t].n;if(e.t!=='L')l+=' ('+rng(e.t)+')';hrs+=hrsOf(e.t)}if(e.n)l+=' - '+e.n;L.push(l)}
+L.push('مجموع ساعت کاری: '+fa(hrs));$('tx').value=L.join('\n');say('متن برنامه آماده شد.')};
+$('cp').onclick=function(){var b=$('tx');if(!b.value)return;b.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}say(ok?'کپی شد':'متن انتخاب شد، کپی کن')};
+$('rs').onclick=function(){try{var o=JSON.parse($('tx').value);if(!o||o.v!==1||o.k!=='nrs'||typeof o.s!=='object')throw 0;var s={},n=0;
+Object.keys(o.s).forEach(function(k){var e=o.s[k];if(/^\d{3,4}-\d{1,2}-\d{1,2}$/.test(k)&&e&&(e.t===''||TY[e.t])){s[k]={t:e.t||'',n:String(e.n||'').slice(0,120)};n++}});
+shifts=s;save('nrs_shifts',shifts);cfg=o.c&&typeof o.c==='object'?o.c:{};fixCfg();save('nrs_cfg',cfg);
+$('ct').value=cfg.target||'';drawHrs();refresh();say('بازیابی شد ('+fa(n)+' روز)')}catch(e){say('متن پشتیبان معتبر نیست')}};
+$('prt').onclick=function(){window.print()};
+try{if(window.self!==window.top)$('prt').style.display='none'}catch(e){$('prt').style.display='none'}
+refresh();setInterval(nextInfo,60000);
+try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
+})();
+</script>
+</body>
+</html>
