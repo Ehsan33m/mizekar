@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0c0f15;--panel:#151a23;--tile:#1e2430;--line:#2a3140;--tx:#eef1f7;--mut:#8f99ad;--ac:#ff7a45;--D:#38bdf8;--N:#a78bfa;--H:#f43f5e;--L:#34d399;
+:root{color-scheme:dark;--bg:#0c0f15;--panel:#151a23;--tile:#1e2430;--line:#2a3140;--tx:#eef1f7;--mut:#8f99ad;--ac:#ff7a45;--D:#38bdf8;--N:#a78bfa;--H:#f43f5e;--L:#34d399;--C1:#fbbf24;--C2:#e879f9;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
 *{box-sizing:border-box}
@@ -152,6 +152,8 @@ details[open] summary{margin-bottom:12px}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht">
   <div class="sh-h"><h3 id="sht"></h3><button class="btn" id="sc">بستن</button></div>
   <div class="types" id="types"></div>
+  <div style="font-size:13px;font-weight:600;margin:2px 0 8px">رنگ خانه در تقویم <span style="font-weight:400;color:var(--mut)">(اختیاری؛ اول نوع شیفت را انتخاب کن)</span></div>
+  <div class="types" id="cols"></div>
   <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)">یادداشت این روز (پایگاه، همکار، ماموریت…)
     <input id="sn" maxlength="120" placeholder="اختیاری"></label>
   <hr class="sep">
@@ -202,7 +204,7 @@ function drawCal(){var h='',len=mlen(cy,cm),first=(gdate(cy,cm,1).getDay()+1)%7,
 for(i=0;i<first;i++)h+='<div></div>';
 for(i=1;i<=len;i++){var k=key(cy,cm,i),e=shifts[k],t=e&&TY[e.t]?e.t:'',cl='d',lab='',st='';
 if((first+i-1)%7===6)cl+=' fri';if(cy===T[0]&&cm===T[1]&&i===T[2])cl+=' today';
-if(t){cl+=' has';cnt[t]++;hrs+=TY[t].h;if(t!=='L')total++;st=' style="--sc:var('+TY[t].c+')"';lab=TY[t].s}
+if(t){cl+=' has';cnt[t]++;hrs+=TY[t].h;if(t!=='L')total++;st=' style="--sc:var('+((e.c==='1'||e.c==='2')?'--C'+e.c:TY[t].c)+')"';lab=TY[t].s}
 else{var pe=shifts[prevOf(cy,cm,i)];if(pe&&TY[pe.t]&&TY[pe.t].x){cl+=' cont';lab='ادامه'}}
 if(e&&e.n)cl+=' hasn';
 h+='<button class="'+cl+'" data-d="'+i+'"'+st+'>'+fa(i)+'<small>'+lab+'</small></button>'}
@@ -212,7 +214,7 @@ $('sumT').textContent='خلاصه '+MN[cm-1];$('bh').textContent=fa(hrs);$('bc')
 $('stat').innerHTML=ORDER.map(function(k){return '<span style="color:var('+TY[k].c+')">'+TY[k].n+': '+fa(cnt[k])+'</span>'}).join('');
 var o='';if(cfg.target>0){var df=hrs-cfg.target;o=df>0?'اضافه‌کار: <b style="color:var(--ac)">'+fa(df)+'</b> ساعت از موظفی '+fa(cfg.target)+' ساعت':df<0?'کسری: <b>'+fa(-df)+'</b> ساعت تا موظفی '+fa(cfg.target)+' ساعت':'دقیقاً برابر موظفی '+fa(cfg.target)+' ساعت'}
 $('ot').innerHTML=o;
-$('legend').innerHTML=ORDER.map(function(k){return '<span style="color:var('+TY[k].c+')">'+TY[k].s+' = '+TY[k].n+'</span>'}).join('')}
+$('legend').innerHTML=ORDER.map(function(k){return '<span style="color:var('+TY[k].c+')">'+TY[k].s+' = '+TY[k].n+'</span>'}).join('')+'<span style="color:var(--C1)">● رنگ اول</span><span style="color:var(--C2)">● رنگ دوم</span>'}
 
 function nextInfo(){var n=new Date(),j=g2j(n.getFullYear(),n.getMonth()+1,n.getDate()),e=shifts[key(j[0],j[1],j[2])],ty=e&&TY[e.t]?e.t:'',pe=shifts[prevOf(j[0],j[1],j[2])];
 var t='';if(ty)t=TY[ty].n+(ty==='L'?'':'<br>'+rng(ty));
@@ -226,12 +228,15 @@ $('nxN').innerHTML=out}
 /* sheet */
 function drawTypes(){var e=shifts[key(cy,cm,sel)],cur=e&&e.t;
 $('types').innerHTML=ORDER.map(function(k){return '<button class="ty'+(cur===k?' on':'')+'" data-t="'+k+'" style="--c:var('+TY[k].c+')"><b>'+TY[k].n+'</b><small>'+rng(k)+'</small></button>'}).join('')}
-function openSheet(d){sel=d;$('sht').textContent=dtext(cy,cm,d);var e=shifts[key(cy,cm,d)];$('sn').value=e&&e.n||'';drawTypes();
+function drawCols(){var e=shifts[key(cy,cm,sel)],t=e&&e.t,c=e&&e.c;
+$('cols').innerHTML=['1','2'].map(function(v){return '<button class="ty'+(c===v?' on':'')+'"'+(t?'':' disabled')+' data-c="'+v+'" style="--c:var(--C'+v+')'+(t?'':';opacity:.45')+'"><b>● '+(v==='1'?'رنگ اول':'رنگ دوم')+'</b></button>'}).join('')}
+$('cols').addEventListener('click',function(e){var b=e.target.closest('.ty');if(!b||b.disabled)return;var k=key(cy,cm,sel),o=shifts[k];if(!o||!o.t)return;o.c=o.c===b.dataset.c?'':b.dataset.c;put(k,o);drawCols();refresh()});
+function openSheet(d){sel=d;$('sht').textContent=dtext(cy,cm,d);var e=shifts[key(cy,cm,d)];$('sn').value=e&&e.n||'';drawTypes();drawCols();
 $('sheet').classList.add('on');$('ov').classList.add('on');var f=document.querySelector('.ty');if(f)f.focus()}
 function closeSheet(){$('sheet').classList.remove('on');$('ov').classList.remove('on')}
 function refresh(){drawCal();nextInfo()}
 $('cal').addEventListener('click',function(e){var b=e.target.closest('.d');if(b)openSheet(+b.dataset.d)});
-$('types').addEventListener('click',function(e){var b=e.target.closest('.ty');if(!b)return;var k=key(cy,cm,sel),o=shifts[k]||{t:'',n:''};o.t=o.t===b.dataset.t?'':b.dataset.t;put(k,o);drawTypes();refresh()});
+$('types').addEventListener('click',function(e){var b=e.target.closest('.ty');if(!b)return;var k=key(cy,cm,sel),o=shifts[k]||{t:'',n:''};o.t=o.t===b.dataset.t?'':b.dataset.t;if(!o.t)o.c='';put(k,o);drawTypes();drawCols();refresh()});
 $('sn').addEventListener('input',function(){var k=key(cy,cm,sel),o=shifts[k]||{t:'',n:''};o.n=this.value.slice(0,120);put(k,o);refresh()});
 $('clr').onclick=function(){delete shifts[key(cy,cm,sel)];save('ems_shifts',shifts);$('sn').value='';drawTypes();refresh()};
 $('sc').onclick=closeSheet;$('ov').onclick=closeSheet;
@@ -249,11 +254,11 @@ $('ct').addEventListener('input',function(){var v=parseFloat(this.value);cfg.tar
 function say(t){$('msg').textContent=t}
 $('bkmk').onclick=function(){$('tx').value=JSON.stringify({v:1,k:'ems',s:shifts,c:cfg});say('پشتیبان ساخته شد. آن را کپی کن و جای امنی نگه دار.')};
 $('txmk').onclick=function(){var len=mlen(cy,cm),L=['برنامه شیفت '+MN[cm-1]+' '+fa(cy)],hrs=0;
-for(var d=1;d<=len;d++){var e=shifts[key(cy,cm,d)];if(!e||(!e.t&&!e.n))continue;var l=dtext(cy,cm,d);if(e.t&&TY[e.t]){l+=': '+TY[e.t].n;if(e.t!=='L')l+=' ('+rng(e.t)+')';hrs+=TY[e.t].h}if(e.n)l+=' - '+e.n;L.push(l)}
+for(var d=1;d<=len;d++){var e=shifts[key(cy,cm,d)];if(!e||(!e.t&&!e.n))continue;var l=dtext(cy,cm,d);if(e.t&&TY[e.t]){l+=': '+TY[e.t].n;if(e.t!=='L')l+=' ('+rng(e.t)+')';hrs+=TY[e.t].h}if(e.c)l+=' [رنگ '+(e.c==='1'?'اول':'دوم')+']';if(e.n)l+=' - '+e.n;L.push(l)}
 L.push('مجموع ساعت کاری: '+fa(hrs));$('tx').value=L.join('\n');say('متن برنامه آماده شد.')};
 $('cp').onclick=function(){var b=$('tx');if(!b.value)return;b.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}say(ok?'کپی شد':'متن انتخاب شد، کپی کن')};
 $('rs').onclick=function(){try{var o=JSON.parse($('tx').value);if(!o||o.v!==1||o.k!=='ems'||typeof o.s!=='object')throw 0;var s={},n=0;
-Object.keys(o.s).forEach(function(k){var e=o.s[k];if(/^\d{3,4}-\d{1,2}-\d{1,2}$/.test(k)&&e&&(e.t===''||TY[e.t])){s[k]={t:e.t||'',n:String(e.n||'').slice(0,120)};n++}});
+Object.keys(o.s).forEach(function(k){var e=o.s[k];if(/^\d{3,4}-\d{1,2}-\d{1,2}$/.test(k)&&e&&(e.t===''||TY[e.t])){s[k]={t:e.t||'',n:String(e.n||'').slice(0,120),c:(e.c==='1'||e.c==='2')&&e.t?e.c:''};n++}});
 shifts=s;save('ems_shifts',shifts);var c=o.c||{};cfg.h=c.h>=0&&c.h<=23?c.h:7;cfg.target=c.target>0?Math.min(c.target,400):0;save('ems_cfg',cfg);
 $('ch').value=cfg.h;$('ct').value=cfg.target||'';refresh();say('بازیابی شد ('+fa(n)+' روز)')}catch(e){say('متن پشتیبان معتبر نیست')}};
 $('prt').onclick=function(){window.print()};
